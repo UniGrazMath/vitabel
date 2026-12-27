@@ -67,10 +67,22 @@ corpuls2channelnames_dict = {
 
 
 LP2channelnames_dict = {
+    "I": "ecg_i",
     "II": "ecg_ii",
+    "III": "ecg_iii",
+    "aVR": "ecg_avr",
+    "aVL": "ecg_avl",
+    "aVF": "ecg_avf",
+    "V1": "ecg_v1",
+    "V2": "ecg_v2",
+    "V3": "ecg_v3",
+    "V4": "ecg_v4",
+    "V5": "ecg_v5",
+    "V6": "ecg_v6",
     "Impedance": "impedance",
     "Paddles (Generic)": "ecg_pads",
     "Paddles": "ecg_pads",  # CODE-STAT 12
+    "Combo Pads": "ecg_pads_combo",
     "Compressions": "cc",
     "StartCPR": "start_cpr",
     "StopCPR": "stop_cpr",
@@ -81,6 +93,7 @@ LP2channelnames_dict = {
     "VitalsFICO2": "mean_inspired_co2",
     "VitalsAmbientPressure": "ambient_pressure",
     "VitalsSPO2Saturation": "spo2",
+    "VitalsSpCO": "spco",
     "VitalsSPO2PulseRate": "heart_rate_ppg",
     "VitalsNIBPSystolic": "nibp_sys",
     "VitalsNIBPDiastolic": "nibp_dia",
@@ -100,7 +113,6 @@ LP2channelnames_dict = {
     "VentPauseDuration": "vent_pause_duration",
     "Age": "age",
     "Airway": "airway",
-    "I": "ecg_i",
     "VitalsIP2Lead": "vitals_ip2_lead",
     "IP2": "ibp_2",
 }

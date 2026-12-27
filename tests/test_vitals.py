@@ -124,6 +124,26 @@ def test_stryker_channels_have_plot_styles(lifepak_vitals, tmp_path):
     assert missing == set()
 
 
+def test_lifepak_ecg_channel_names():
+    """A Combo Pads waveform must not overwrite a separate Paddles channel."""
+    from vitabel.io._common import rename_channels
+    from vitabel.utils.constants import LP2channelnames_dict
+
+    leads = ["III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+    names = ["Paddles", "Combo Pads", *leads, "Other"]
+    raw = {name: pd.DataFrame({name: [i]}) for i, name in enumerate(names)}
+    channels = rename_channels(raw, LP2channelnames_dict)
+    expected = [
+        "ecg_pads",
+        "ecg_pads_combo",
+        *(f"ecg_{lead.lower()}" for lead in leads),
+        "Other",
+    ]
+    assert set(channels) == set(expected)
+    for i, name in enumerate(expected):
+        assert channels[name][name].tolist() == [i]
+
+
 def test_add_defibrillator_lifepak15_keeps_constants_unchanged(
     lifepak_dir, tmp_path, caplog
 ):
@@ -221,7 +241,7 @@ def test_add_defibrillator_lifepak15_trend_data_file(lifepak_dir, tmp_path):
         )
 
     events = [
-        event("2023-01-11T11:00:00", {"VitalsHeartRate": 60}),
+        event("2023-01-11T11:00:00", {"VitalsHeartRate": 60, "VitalsSpCO": 3}),
         event("2023-01-11T11:00:01", {"VitalsHeartRate": 61}),
         # the same value again, listed in another event at the same time
         event("2023-01-11T11:00:01", {"VitalsHeartRate": 61}),
@@ -239,6 +259,7 @@ def test_add_defibrillator_lifepak15_trend_data_file(lifepak_dir, tmp_path):
 
     names = recording.get_channel_names()
     assert "heart_rate" in names
+    np.testing.assert_array_equal(recording.get_channel("spco").get_data().data, [3])
     assert not any("Status" in name for name in names)
     heart_rate = recording.get_channel("heart_rate").get_data()
     np.testing.assert_array_equal(heart_rate.data, [60, 61, 62])
