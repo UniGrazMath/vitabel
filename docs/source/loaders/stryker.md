@@ -24,13 +24,17 @@ switched). Values are multiplied by the scale factor given in the file.
 | CodeStat channel | vitabel channel |
 |---|---|
 | `Paddles`, `Paddles (Generic)` | `ecg_pads` |
-| `I`, `II` | `ecg_i`, `ecg_ii` |
+| `Combo Pads` | `ecg_pads_combo` |
+| `I`, `II`, `III` | `ecg_i`, `ecg_ii`, `ecg_iii` |
+| `aVR`, `aVL`, `aVF` | `ecg_avr`, `ecg_avl`, `ecg_avf` |
+| `V1` through `V6` | `ecg_v1` through `ecg_v6` |
 | `Impedance` | `impedance` |
 | `CO2` | `capnography` |
 | `SpO2` | `ppg` |
 | `IP1`, `IP2` | `ibp_1`, `ibp_2` |
 
-Other channels (e.g., further ECG leads) keep their CodeStat names.
+`Combo Pads` has a distinct name so that both waveforms are kept when a file
+also contains `Paddles`. Other channels keep their CodeStat names.
 
 ### Trend values
 
@@ -46,6 +50,7 @@ pressure), only the valid ones are kept.
 | `VitalsRespRate` | `respiratory_rate` | 1/min |
 | `VitalsFICO2` | `mean_inspired_co2` | % |
 | `VitalsSPO2Saturation` | `spo2` | % |
+| `VitalsSpCO` | `spco` | % |
 | `VitalsSPO2PulseRate` | `heart_rate_ppg` | 1/min |
 | `VitalsNIBPSystolic`, `...Diastolic`, `...Mean` | `nibp_sys`, `nibp_dia`, `nibp_map` | mmHg |
 | `VitalsNIBPPulseRate` | `heart_rate_nibp` | 1/min |
@@ -53,8 +58,7 @@ pressure), only the valid ones are kept.
 | `VitalsPaddlesImpedance` | `impedance_2` | Ohm |
 | `VitalsAmbientPressure` | `ambient_pressure` | mmHg |
 
-Further values (e.g., `VitalsSpCO`, `VitalsIP2Systolic`) keep their CodeStat
-names.
+Further values (e.g., `VitalsIP2Systolic`) keep their CodeStat names.
 
 ### CPR events and defibrillations
 

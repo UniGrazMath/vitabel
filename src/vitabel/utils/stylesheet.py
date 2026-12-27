@@ -31,6 +31,15 @@ DEFAULT_PLOT_STYLE = {
         "label": "ECG III",
         "alpha": 0.6,
     },
+    **{
+        f"ecg_{lead.lower()}": {"color": "green", "label": f"ECG {lead}", "alpha": 0.6}
+        for lead in ("aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6")
+    },
+    "ecg_pads_combo": {
+        "color": "green",
+        "label": "ECG (Combo Pads)",
+        "alpha": 0.6,
+    },
     "ecg_pads": {
         "color": "green",
         "label": "ECG (Pads)",
@@ -193,6 +202,13 @@ DEFAULT_PLOT_STYLE = {
         "alpha": 0.6,
         "linestyle": "",
         "marker": ".",
+    },
+    "spco": {
+        "color": "darkorange",
+        "label": "SpCO",
+        "alpha": 0.6,
+        "linestyle": "",
+        "marker": "o",
     },
     "spo2": {
         "color": "darkcyan",
